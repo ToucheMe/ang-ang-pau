@@ -1,0 +1,55 @@
+/* Frame the original catalogue photos without flattening them onto a background.
+   Overhead baskets are nearly round. The other outlines use a 300×300 grid. */
+img[src$="menu/81.webp"],
+img[src$="menu/83.webp"],
+img[src$="menu/84.webp"],
+img[src$="menu/88.webp"],
+img[src$="menu/92.webp"] { clip-path: ellipse(48.25% 47.7%); }
+img[src$="menu/82.webp"],
+img[src$="menu/89.webp"],
+img[src$="menu/90.webp"],
+img[src$="menu/91.webp"] { clip-path: circle(48%); }
+img[src$="menu/85.webp"] { clip-path: ellipse(47.6% 48.25% at 50.4% 50%); }
+img[src$="menu/86.webp"],
+img[src$="menu/87.webp"] { clip-path: ellipse(47.6% 48.25%); }
+img[src$="menu/112.webp"] { clip-path: ellipse(48% 48.3% at 51% 50%); }
+
+img[src$="menu/99.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 116C5 58 70 17 150 17S296 58 296 116Q295 134 280 167C271 233 213 284 150 284S27 239 21 169Q6 138 5 116Z'/></svg>");
+}
+img[src$="menu/100.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 119C5 59 69 13 150 13S295 57 295 119Q293 145 279 175C268 240 213 287 146 287S29 242 22 181Q5 146 5 119Z'/></svg>");
+}
+img[src$="menu/101.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 128C5 69 69 22 150 22S295 68 295 128Q294 152 275 183C267 236 213 290 149 290S35 243 26 187Q6 154 5 128Z'/></svg>");
+}
+img[src$="menu/102.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 126C5 61 70 16 150 16S295 62 295 126Q294 155 271 187C259 243 210 285 148 285S37 240 26 187Q5 155 5 126Z'/></svg>");
+}
+img[src$="menu/103.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 120C5 68 47 34 106 22C126 19 124 11 143 13Q175 10 203 21C254 33 296 69 296 119Q293 141 278 175C268 244 211 291 145 291S29 240 21 172Q5 143 5 120Z'/></svg>");
+}
+img[src$="menu/104.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 132C6 89 36 58 82 41Q97 26 119 20C145 6 163 2 183 14L227 37C266 54 295 88 295 132Q292 165 279 181C273 252 218 294 150 294S31 249 25 189Q6 157 5 132Z'/></svg>");
+}
+img[src$="menu/105.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 116C5 57 66 19 150 19S295 59 295 116Q295 136 277 170C266 238 212 281 149 281S28 239 21 174Q6 140 5 116Z'/></svg>");
+}
+img[src$="menu/106.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 119C5 61 67 19 150 19S295 63 295 119Q293 147 274 175C262 239 209 282 148 282S37 240 25 178Q5 145 5 119Z'/></svg>");
+}
+img[src$="menu/107.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 118C5 62 71 20 150 20S295 62 295 118Q292 143 274 171C262 236 211 281 149 281S38 240 26 175Q7 147 5 118Z'/></svg>");
+}
+img[src$="menu/108.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 111C5 68 42 39 94 28C128 13 159 13 185 27C251 35 295 68 295 113Q293 139 278 166C270 240 215 284 150 284S30 239 19 169Q6 139 5 111Z'/></svg>");
+}
+img[src$="menu/109.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 114C5 60 69 15 150 15S295 57 295 114Q293 138 276 170C266 241 209 286 145 286S30 240 20 170Q5 144 5 114Z'/></svg>");
+}
+img[src$="menu/110.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 117C5 57 69 13 150 13S295 57 295 117Q293 141 280 168C268 243 217 288 150 288S31 242 16 170Q5 143 5 117Z'/></svg>");
+}
+img[src$="menu/111.webp"] {
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='M5 120Q5 74 52 43L52 34L73 35Q104 18 150 18Q202 17 254 50Q295 79 295 120Q291 149 274 176C259 241 211 283 149 283S37 238 26 181Q5 146 5 120Z'/></svg>");
+}

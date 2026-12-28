@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 126" fill="none">
+  <defs>
+    <path id="top" d="M18 63a45 45 0 1 1 90 0"/>
+    <path id="bottom" d="M9 63a54 54 0 1 0 108 0"/>
+    <path id="star" d="M0-6C1-1 2-1 6 0 2 1 1 1 0 6-1 1-2 1-6 0-2-1-1-1 0-6Z"/>
+  </defs>
+  <circle cx="63" cy="63" r="62" fill="#b02d1c"/>
+  <g stroke="#fff0cb">
+    <circle cx="63" cy="63" r="58" stroke-width="1.7"/>
+    <circle cx="63" cy="63" r="38" stroke-width="1.2"/>
+  </g>
+  <g fill="#fff0cb" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700">
+    <text letter-spacing="3"><textPath href="#top" startOffset="50%">ANG ANG</textPath></text>
+    <text letter-spacing="1.6"><textPath href="#bottom" startOffset="50%">PAU &amp; DIM SUM</textPath></text>
+    <use href="#star" x="15" y="58"/><use href="#star" x="111" y="58"/>
+  </g>
+  <g stroke="#fff0cb" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 52q4-6 8 0c4-2 7 1 8 5 23 12 18 29-13 29S28 69 50 57q2-7 10-5ZM59 58q-4 6-11 9m15-8-2 9m7-10q2 6 9 9"/>
+    <path d="M53 47c3-4-4-6 0-10m10 7c4-6-5-7 0-13m10 16c3-4-4-6 0-10" stroke-width="2.5"/>
+  </g>
+</svg>
