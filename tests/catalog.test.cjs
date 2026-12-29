@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { products, search, readSelection, enquiryText, whatsappLink } = require('../catalog.js');
+const { products, contacts, search, readSelection, enquiryText, whatsappLink } = require('../catalog.js');
 const ids = matches => matches.map(product => product.id);
 
 test('all 26 bilingual products point to distinct local menu photographs', () => {
@@ -18,7 +18,33 @@ test('all 26 bilingual products point to distinct local menu photographs', () =>
     assert.equal(product.photo, 'assets/menu/' + product.id + '.webp');
     assert.ok(fs.statSync(path.resolve(__dirname, '..', product.photo)).size > 0);
   }
-  assert.deepEqual(new Set(products.slice(0, 4).map(item => item.category)), new Set(['pau', 'dim-sum', 'rice']));
+});
+
+test('All follows the category tabs, keeping similar dishes together in searches', () => {
+  assert.deepEqual(search(), ['pau', 'dim-sum', 'rice'].flatMap(category => search('', category)));
+  assert.deepEqual(ids(search('tai pau')), ['103', '104']);
+  assert.deepEqual(ids(search('', 'dim-sum')).slice(0, 5), ['90', '91', '88', '87', '86']);
+  assert.deepEqual(ids(search('fish ball')), ['92', '89']);
+  assert.deepEqual(ids(search('lotus')), ['102', '111']);
+});
+
+test('Featured filter returns only the five recommended menu items', () => {
+  assert.deepEqual(ids(search('', 'featured')), ['110', '109', '108', '107', '111']);
+  assert.ok(search('pau', 'featured').every(item => item.featured));
+});
+
+test('all products have whole-ringgit prices while enquiries still request quotes', () => {
+  assert.ok(products.every(product => /^RM \d+ \/ (?:piece|portion|mini bun)(?: · estimate)?$/.test(product.price)));
+  assert.doesNotMatch(enquiryText(ids(products)), /RM\s*\d|Price on request/i);
+});
+
+test('both sales numbers open direct WhatsApp chats with the same enquiry', () => {
+  assert.deepEqual(contacts.map(contact => contact.label), ['+60 18-352 8113', '+60 10-360 0208']);
+  const text = enquiryText(['110', '90']);
+  const links = contacts.map(contact => whatsappLink(text, contact.number).href);
+  assert.equal(whatsappLink(text).href, links[0]);
+  assert.deepEqual(links, ['60183528113', '60103600208'].map(number =>
+    'https://wa.me/' + number + '?text=' + encodeURIComponent(text)));
 });
 
 test('category membership and featured products match the client’s menu', () => {

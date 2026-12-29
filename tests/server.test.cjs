@@ -31,7 +31,8 @@ test('the homepage and each of its local resources can be served', async () => {
   assert.equal(status, 200);
   assert.match(headers['Content-Type'], /^text\/html/);
   assert.equal(headers['Content-Length'], body.byteLength);
-  const files = Array.from(body.toString().matchAll(/(?:src|href)="([^"#]+)"/g), match => match[1]);
+  const files = Array.from(body.toString().matchAll(/(?:src|href)="([^"#]+)"/g), match => match[1])
+    .filter(file => !file.startsWith('https://'));
   assert.ok(files.includes('styles.css'));
   assert.ok(files.some(file => file.endsWith('.pdf')));
   for (const file of new Set(files)) {

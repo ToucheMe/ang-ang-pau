@@ -10,6 +10,8 @@
 
 FYI: Specialised loop for improving and enhancing UI/UX, not implementing core features.
 
+---
+
 # For agents to read:
 
 ## Goal
@@ -47,3 +49,7 @@ To iteratively improve and enhance the frontend UI/UX of the software production
 ## Phase 5: Loop Iteration
 
 - Upon completion of an iteration, loop back to `Phase 1` to start a new iteration.
+
+---
+
+# Manual Prompt

@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const siteFiles = new Set([
-  '/index.html', '/styles.css', '/catalog.js', '/app.js', '/hero.js',
+  '/index.html', '/styles.css', '/catalog.js', '/app.js', '/hero.js', '/location.js',
   '/assets/menu.pdf',
 ]);
 const types = {

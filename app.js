@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { products, categories, search, readSelection, enquiryText, whatsappLink } = window.AngAngCatalog;
+  const { products, categories, contacts, search, readSelection, enquiryText, whatsappLink } = window.AngAngCatalog;
   const byId = new Map(products.map(product => [product.id, product]));
   const storageKey = 'ang-ang.enquiry.v1';
   const grid = document.querySelector('#products');
@@ -14,10 +14,6 @@
   let category = 'all';
   let returnFocus;
 
-  if (whatsappLink('').direct) {
-    document.querySelector('#contact-note').textContent = 'Send your list to Ang Ang on WhatsApp for a quote.';
-  }
-
   try {
     readSelection(localStorage.getItem(storageKey)).forEach(id => selected.add(id));
   } catch {
@@ -25,6 +21,7 @@
   }
 
   const icons = {
+    phone: 'M6 3H3a18 18 0 0 0 18 18v-5l-5-2-2 2a15 15 0 0 1-6-6l2-2-2-5Z',
     plus: 'M12 5v14M5 12h14',
     check: 'M5 12l4 4L19 6',
     close: 'M6 6l12 12M6 18 18 6',
@@ -57,6 +54,17 @@
     return product.featured ? `<span class="featured">${icon('star')} Featured</span>` : '';
   }
 
+  function priceLabel(product) {
+    return `<span class="price">${product.price}</span>`;
+  }
+
+  document.querySelector('#sales-contacts').innerHTML = contacts.map(({ label, number }) => `
+    <div class="contact-line">
+      <a href="tel:${number}">${icon('phone')}${label}</a>
+      <a class="btn btn-outline" href="${whatsappLink('Hi Ang Ang, I’d like to ask about wholesale orders.', number).href}"
+        target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${label}">${icon('chat')} WhatsApp</a>
+    </div>`).join('');
+
   const closeButton = `<button type="button" class="dialog-close" aria-label="Close" autofocus>
     ${icon('close')}</button>`;
 
@@ -83,10 +91,15 @@
         </details>
       </div>
       <div class="enquiry-footer" hidden>
-        <p class="enquiry-note" id="share-note"></p>
+        <label class="enquiry-note">Send to
+          <select id="recipient">
+            ${contacts.map(({ number, label }) => `<option value="${number}">${label}</option>`).join('')}
+          </select>
+        </label>
         <div class="enquiry-actions">
-          <a class="btn btn-primary enquiry-whatsapp" target="_blank" rel="noopener noreferrer"
-            aria-describedby="share-note"></a>
+          <a class="btn btn-primary enquiry-whatsapp" target="_blank" rel="noopener noreferrer">
+            ${icon('chat')} Enquire on WhatsApp
+          </a>
           <button type="button" class="btn btn-outline enquiry-copy">${icon('copy')} Copy enquiry</button>
         </div>
         <p class="enquiry-status" role="status"></p>
@@ -100,6 +113,12 @@
   const message = drawer.querySelector('#enquiry-message');
   const copyStatus = drawer.querySelector('.enquiry-status');
   const shareLink = drawer.querySelector('.enquiry-whatsapp');
+  const recipient = drawer.querySelector('#recipient');
+  function updateShareLink() {
+    if (message.value) shareLink.href = whatsappLink(message.value, recipient.value).href;
+    else shareLink.removeAttribute('href');
+  }
+  recipient.addEventListener('change', updateShareLink);
 
   function syncToggle(button) {
     const { id, name } = byId.get(button.dataset.toggleId);
@@ -135,15 +154,21 @@
       </div>`;
       return;
     }
-    grid.innerHTML = matches.map((product, index) => `
+    grid.innerHTML = matches.map((product, index) => {
+      const startGroup = (category === 'all' || category === 'featured') &&
+        matches[index - 1]?.category !== product.category;
+      return `
+      ${startGroup ? `<h3 class="category-heading">${categories[product.category]}</h3>` : ''}
       <article class="product-card" data-category="${product.category}">
         <button type="button" class="product-open" data-product-id="${product.id}" aria-haspopup="dialog">
           <span class="product-image">${photo(product, { eager: index < 4 })}${badge(product)}</span>
           <span class="product-name">${product.name}</span>
           <span class="product-zh" lang="zh">${product.zh}</span>
+          ${priceLabel(product)}
         </button>
         <button type="button" class="product-toggle" data-toggle-id="${product.id}"></button>
-      </article>`).join('');
+      </article>`;
+    }).join('');
     grid.querySelectorAll('.product-toggle').forEach(syncToggle);
   }
 
@@ -165,6 +190,7 @@
         <p class="detail-category">${categories[product.category]}</p>
         <h2 id="detail-name">${product.name}</h2>
         <p class="detail-zh" lang="zh">${product.zh}</p>
+        ${priceLabel(product)}
         <p class="detail-description" id="detail-description">${product.description}</p>
         <div class="detail-actions">
           <button type="button" class="btn btn-primary detail-toggle" data-toggle-id="${product.id}"></button>
@@ -189,21 +215,12 @@
       const product = byId.get(id);
       return `<li class="enquiry-item">
         ${photo(product)}
-        <div><strong>${product.name}</strong><span lang="zh">${product.zh}</span></div>
+        <div><strong>${product.name}</strong><span lang="zh">${product.zh}</span>${priceLabel(product)}</div>
         <button type="button" class="enquiry-remove" data-remove-id="${id}"
           aria-label="Remove ${product.name} from enquiry list">${icon('trash')}</button>
       </li>`;
     }).join('');
-    if (empty) {
-      shareLink.removeAttribute('href');
-      return;
-    }
-    const { direct, href } = whatsappLink(message.value);
-    shareLink.href = href;
-    shareLink.innerHTML = icon('chat') + (direct ? ' Enquire on WhatsApp' : ' Share via WhatsApp');
-    drawer.querySelector('.enquiry-note').textContent = direct
-      ? 'Review your message in WhatsApp before sending it to Ang Ang.'
-      : 'Choose the recipient in WhatsApp, or copy the message to share it yourself.';
+    updateShareLink();
   }
 
   function showEnquiry(opener) {
@@ -318,7 +335,7 @@
     });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
-      const controls = [...dialog.querySelectorAll('button, a[href], summary, textarea')]
+      const controls = [...dialog.querySelectorAll('button, a[href], summary, textarea, select')]
         .filter(control => control.getClientRects().length);
       const first = controls[0];
       const last = controls.at(-1);

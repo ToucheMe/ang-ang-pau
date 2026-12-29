@@ -15,7 +15,9 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The preview uses Node's b
 ## Update the menu and contact
 
 - Edit [catalog.js](catalog.js) to change product wording, categories, and search aliases. The product IDs identify the original photos in [assets/menu](assets/menu/). Replace [assets/menu.pdf](assets/menu.pdf) when the business issues an updated catalogue.
-- The `config.whatsapp` field is blank by request. Visitors can copy their enquiry or select a recipient in WhatsApp. Enter the verified public sales number with the country code to open a direct chat with Ang Ang.
+- Edit `contacts` in [catalog.js](catalog.js) to update both telephone and WhatsApp links. The first number is preselected in the enquiry drawer.
+- All products default to “Price on request”. When a price is approved, add the full display text including currency and unit as the last argument to that product, after its aliases. [KL price comparisons](docs/kl-price-check.md) are for internal review only.
+- The contact address and Google Maps place link are in [index.html](index.html). The pin coordinates live in [location.js](location.js). MapLibre loads from unpkg when the contact section approaches the viewport. The interactive map needs WebGL and access to OpenFreeMap.
 - The enquiry list stores product selections in the visitor's browser. It prepares a message asking about wholesale pricing, pack sizes, and minimum quantities.
 - The three hero images in [assets/hero](assets/hero/) are ImageGen serving illustrations based on the business's photos. The product photos throughout the menu and detail views come from the supplied catalogue.
 
